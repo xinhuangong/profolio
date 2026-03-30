@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>114-2 高三科技應用專題作品集 - 龔新洹</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+TC:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0a0a0c;
+            --sidebar-bg: #121217;
+            --accent-color: #00f2ff;
+            --accent-purple: #7000ff;
+            --text-main: #e0e0e0;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- 上方主題橫幅 --- */
+        header {
+            height: 80px;
+            background: linear-gradient(90deg, #1a1a2e 0%, #16213e 100%);
+            border-bottom: 2px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            padding: 0 30px;
+            box-shadow: 0 5px 20px rgba(0, 242, 255, 0.2);
+            z-index: 100;
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #fff, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- 主要內容區塊 (左選單 + 右內容) --- */
+        main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* --- 左方選單 --- */
+        nav {
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .menu-item {
+            padding: 15px 20px;
+            background: var(--glass-bg);
+            border-left: 4px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .menu-item:hover {
+            background: rgba(0, 242, 255, 0.1);
+            border-left: 4px solid var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        .menu-item.active {
+            background: rgba(112, 0, 255, 0.2);
+            border-left: 4px solid var(--accent-purple);
+        }
+
+        /* --- 右方顯示區 --- */
+        #content-area {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            background: radial-gradient(circle at top right, #161625, #0a0a0c);
+            scroll-behavior: smooth;
+        }
+
+        .content-card {
+            display: none;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .content-card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-section {
+            border-radius: 15px;
+            background: var(--glass-bg);
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .iframe-container {
+            width: 100%;
+            height: 500px;
+            border-radius: 10px;
+            border: 2px solid var(--accent-purple);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .reflection-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-left: 5px solid var(--accent-color);
+            line-height: 1.8;
+        }
+
+        /* --- 彈出提示視窗 (Modal) --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #1a1a2e;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid var(--accent-color);
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: var(--accent-color);
+            color: black;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* 重點提醒樣式 */
+        .hint-text {
+            color: var(--accent-color);
+            text-decoration: underline;
+            cursor: help;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>114-2 高三科技應用專題作品集 - 31131 龔新洹</h1>
+    </header>
+
+    <main>
+        <nav>
+            <div class="menu-item active" onclick="showContent('intro')">🚀 探索起點</div>
+            <div class="menu-item" onclick="showContent('game1')">🎮 槍戰練習場</div>
+            <div class="menu-item" onclick="showContent('3da')">🍦 魔幻卡比</div>
+            <div class="menu-item" onclick="showContent('3db')">🐹 小倉鼠 3D</div>
+            <div class="menu-item" onclick="showContent('summary')">📝 學習反思與總結</div>
+        </nav>
+
+        <section id="content-area">
+            
+            <div id="intro" class="content-card active" data-aos="fade-up">
+                <div class="hero-section">
+                    <h2>Welcome to the Tech Odyssey</h2>
+                    <p style="font-size: 1.2rem; line-height: 2;">
+                        這不僅是一個作品集，是我在 114學年度第二學期，於科技應用專題課中跨越現實與虛擬邊界的冒險紀錄。<br>
+                        從零開始的網頁程式、3D 建模的形塑、到 AI 技術的協作，請點擊左側選單進入我的數位世界。
+                    </p>
+                    <p style="margin-top: 20px;">
+                        <span class="hint-text" onclick="showModal('這是一場關於「解決問題」的旅程。在這裡，你會看到我如何將枯燥的程式碼，轉化為可以互動的藝術。')">💡 點擊查看創作者語錄</span>
+                    </p>
+                </div>
+            </div>
+
+            <div id="game1" class="content-card">
+                <div class="hero-section">
+                    <h2>槍戰練習場 | Web Game</h2>
+                    <div class="iframe-container">
+                        <iframe src="https://xinhuangong.github.io/game/ai_studio_code.html"></iframe>
+                    </div>
+                    <div class="reflection-box">
+                        <strong>創作心得：</strong><br>
+                        這款遊戲的誕生之路遠比想像中艱辛。開發初期，程式碼邏輯頻頻出錯，甚至陷入完全無法運行的困境。然而，這也成為了我學習 <span class="hint-text" onclick="showModal('AI Studio 在此扮演了邏輯糾錯與程式優化的關鍵角色，讓開發效率提升了數倍。')">AI 協作技巧</span> 的契機。透過與 Google AI Studio 的深度對話，我不僅修正了 Bug，更理解了程式背後的架構。這段經驗讓我深刻體悟到：未來的創作者不需要孤軍奮戰，懂得如何運用 AI 工具，能讓創意跨越技術的瓶頸。
+                    </div>
+                </div>
+            </div>
+
+            <div id="3da" class="content-card">
+                <div class="hero-section">
+                    <h2>3D作品集A：魔幻卡比</h2>
+                    <div class="iframe-container">
+                        <iframe src="https://xinhuangong.github.io/3d1/"></iframe>
+                    </div>
+                    <div class="reflection-box">
+                        <strong>創作心得：</strong><br>
+                        「幫圓圓的東西充氣」聽起來很簡單，但在數位空間中實踐卻充滿魔力。透過這項作品，我學會了如何操縱數位模型的空間感，並將原本平面、單調的概念賦予生命力。看著卡比變得更加立體可愛，那種成就感來自於親手打破了 2D 與 3D 的次元壁。
+                    </div>
+                </div>
+            </div>
+
+            <div id="3db" class="content-card">
+                <div class="hero-section">
+                    <h2>3D作品集B：數位小倉鼠</h2>
+                    <div class="iframe-container">
+                        <iframe src="https://xinhuangong.github.io/3d3/"></iframe>
+                    </div>
+                    <div class="reflection-box">
+                        <strong>創作心得：</strong><br>
+                        這個作品利用了實體攝影結合數位建模的技術。最令我興奮的地方在於，我可以把現實生活中真實存在的物體，完整地「數位化」並存放在電腦世界中。這種從實體到虛擬的轉化過程非常有趣，也激發了我未來想要嘗試掃描更多不同物件、建立屬於自己的數位博物館的念頭。
+                    </div>
+                </div>
+            </div>
+
+            <div id="summary" class="content-card">
+                <div class="hero-section" data-aos="zoom-in">
+                    <h2>學習反思與總結</h2>
+                    <div class="reflection-box" style="font-size: 1.1rem;">
+                        本課程是一場全方位的科技修煉，涵蓋了四大核心領域：
+                        <ul style="margin: 15px 0 15px 25px;">
+                            <li><strong>3D 建模實作：</strong> 使用 Monster Mash 及 Polycam 探索物件的形塑。</li>
+                            <li><strong>AI 遊戲開發：</strong> 透過 Google AI Studio 生成並優化網頁遊戲邏輯。</li>
+                            <li><strong>雲端部署：</strong> 學習使用 GitHub 上傳並發布個人網頁。</li>
+                            <li><strong>內容策展：</strong> 利用 Gemini 協作生成具質感的學習成果網站。</li>
+                        </ul>
+                        <p>
+                            回首這段旅程，最令我難忘的是與 AI 共同編織遊戲的時刻，那種「腦中創意被實體化」的感動無可取代。
+                        </p>
+                        <p style="margin-top: 15px;">
+                            當然，挑戰也接踵而至。特別是在將網頁部署到 <span class="hint-text" onclick="showModal('GitHub Actions 與檔案路徑的配置雖然繁瑣，但卻是成為開發者的必經之路。')">GitHub</span> 的過程中，瑣碎的設定與報錯曾讓我一度受挫。但在反覆測試、查閱資料，以及最重要的——**同學們的熱情協助**之下，我成功克服了難關。這些挫折反而讓最後的成就感更加甜美。非常感謝在這門課中給予我幫助的每個人，這不僅是技術的習得，更是友誼與合作的證明。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle" style="color: var(--accent-color); margin-bottom: 15px;">🔍 重點解析</h3>
+            <p id="modalText" style="line-height: 1.6;"></p>
+            <button class="close-btn" onclick="closeModal()">我了解了</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // 初始化動畫庫
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // 選單切換邏輯
+        function showContent(id) {
+            // 切換選單標籤樣式
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+
+            // 切換內容顯示
+            document.querySelectorAll('.content-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            const activeCard = document.getElementById(id);
+            activeCard.classList.add('active');
+            
+            // 重新觸發 AOS 動畫
+            AOS.refresh();
+        }
+
+        // 彈出視窗邏輯
+        function showModal(text) {
+            document.getElementById('modalText').innerText = text;
+            document.getElementById('infoModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').style.display = 'none';
+        }
+
+        // 點擊 Modal 外部也可關閉
+        window.onclick = function(event) {
+            const modal = document.getElementById('infoModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
